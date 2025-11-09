@@ -459,7 +459,10 @@ def reservation_node(state: GlobalState):
         print(f"🔍 Attempting user upsert for customer_id={state.get('customer_id')}")
         
         try:
-            customer_id_int = int(state["customer_id"])
+            raw_id = str(state.get("customer_id") or state.get("thread_id", ""))
+            numeric_id = ''.join(filter(str.isdigit, raw_id))
+            customer_id_int = int(numeric_id) if numeric_id else None
+
             
             # Extract first_name and last_name from the name
             full_name = state.get("user_name") or appt.get("name", "")
